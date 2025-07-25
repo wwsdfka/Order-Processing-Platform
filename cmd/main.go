@@ -2,8 +2,9 @@ package main
 
 import (
 	"log"
-	"taskflow/internal/config"
-	"taskflow/internal/server"
+
+	"gitlab.com/wwsdfka/TaskFlow/internal/config"
+	"gitlab.com/wwsdfka/TaskFlow/internal/server"
 )
 
 func main() {
