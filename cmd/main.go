@@ -1,19 +1,37 @@
 package main
 
 import (
-	"log"
+	"fmt"
+	"net/http"
 
-	"gitlab.com/wwsdfka/TaskFlow/internal/config"
-	"gitlab.com/wwsdfka/TaskFlow/internal/server"
+	"github.com/go-chi/chi/v5"
+	"github.com/jmoiron/sqlx"
+	_ "github.com/lib/pq"
+	"github.com/wwsdfka/TaskFlow/config"
+	"github.com/wwsdfka/TaskFlow/internal/handler"
+	"github.com/wwsdfka/TaskFlow/internal/repository"
 )
 
 func main() {
-	cfg, err := config.LoadConfig()
+	cfg, err := config.Load()
 	if err != nil {
-		log.Fatal("Не удалось загрузить конфиг:", err)
+		panic(err)
 	}
 
-	s := server.New()
-	log.Printf("Сервер запущен на :%s", cfg.Port)
-	log.Fatal(s.Start(cfg.Port))
+	db, err := sqlx.Connect("postgres", fmt.Sprintf(
+		"host=%s port=%s user=%s password=%s dbname=%s sslmode=disable",
+		cfg.DB.Host, cfg.DB.Port, cfg.DB.User, cfg.DB.Password, cfg.DB.Name,
+	))
+	if err != nil {
+		panic(err)
+	}
+
+	repo := repository.New(db)
+	handler := handler.New(repo)
+
+	r := chi.NewRouter()
+	r.Post("/orders", handler.Create)
+
+	fmt.Printf("Server started on %s\n", cfg.Server.Port)
+	http.ListenAndServe(cfg.Server.Port, r)
 }
