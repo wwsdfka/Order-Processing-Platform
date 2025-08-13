@@ -7,9 +7,9 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/jmoiron/sqlx"
 	_ "github.com/lib/pq"
-	"github.com/wwsdfka/TaskFlow/config"
-	"github.com/wwsdfka/TaskFlow/internal/handler"
-	"github.com/wwsdfka/TaskFlow/internal/repository"
+	"github.com/wwsdfka/OrderProcessingPlatform/config"
+	"github.com/wwsdfka/OrderProcessingPlatform/internal/handler"
+	"github.com/wwsdfka/OrderProcessingPlatform/internal/repository"
 )
 
 func main() {

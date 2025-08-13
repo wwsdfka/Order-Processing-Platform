@@ -4,7 +4,7 @@ import (
 	"net/http"
 
 	"github.com/go-chi/render"
-	"github.com/wwsdfka/TaskFlow/internal/repository"
+	"github.com/wwsdfka/OrderProcessingPlatform/internal/repository"
 )
 
 type OrderHandler struct {
