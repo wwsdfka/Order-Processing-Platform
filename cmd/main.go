@@ -32,6 +32,6 @@ func main() {
 	r := chi.NewRouter()
 	r.Post("/orders", handler.Create)
 
-	fmt.Printf("Server started on %s\n", cfg.Server.Port)
+	fmt.Printf("Server stared on %s\n", cfg.Server.Port)
 	http.ListenAndServe(cfg.Server.Port, r)
 }
